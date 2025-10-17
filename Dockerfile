@@ -1,6 +1,6 @@
 ###Stage Build
 
-FROM maven:3.9.11 as builder
+FROM quay.io/strimzi/maven-builder as builder
 
 WORKDIR /app
 
@@ -10,6 +10,6 @@ RUN mvn clean install package -Dskiptest
 
 ###Stage RUN
 
-FROM tomcat:9.0.110-jre17
+FROM quay.io/joget/hashgraph-tomcat9
 
 COPY --from=builder /app/target/*.war /usr/local/tomcat/webapps
